@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Little Tutu's Love Quest</title>
+
+  <!-- Cute fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- HOME SCREEN -->
+  <section id="home" class="screen active">
+    <div class="card">
+      <!-- Turtle image above welcome message -->
+      <img class="welcome-turtle" src="assets/turtle.png" alt="Turtle" />
+
+      <h1>✧Little Tutu's Love Quest✧</h1>
+      <p class="sub">
+        Help Little Tutu collect all the treasures and reach her turtle boo before they leave…
+      </p>
+      <p class="sub">
+        Use your <b>arrow keys</b> to move. Avoid the <b>bird</b> and <b>rocks</b>!
+      </p>
+
+      <button id="storyBtn" class="btn ghost">📖 Read Little Tutu's Story</button>
+
+
+      <button id="startBtn" class="btn">Start</button>
+      <p class="tiny">Controls: ↑ ↓ ← →</p>
+    </div>
+  </section>
+
+  <!-- LOADING SCREEN -->
+  <section id="loading" class="screen">
+    <div class="card">
+      <h1 class="loadingTitle">♡♡Loading the trail…</h1>
+      <p class="sub" id="loadingText">Hiding treasures ✨</p>
+
+      <div class="loader" aria-label="loading"></div>
+
+      <p class="tiny">Get ready… ♡♡</p>
+    </div>
+  </section>
+
+  <!-- GAME SCREEN -->
+  <section id="game" class="screen">
+    <header class="hud">
+      <div class="pill">Time: <span id="timeText">45</span>s</div>
+      <div class="pill">Lives: <span id="livesText">3</span></div>
+      <div class="pill">Collected: <span id="countText">0</span>/<span id="totalText">0</span></div>
+      <button id="homeBtn" class="btn ghost small">Home</button>
+    </header>
+
+    <div id="viewport" class="viewport">
+      <div id="world" class="world">
+        <div id="turtle" class="turtle" aria-label="turtle">
+          <img id="turtleImg" src="assets/turtle.png" alt="Cute turtle" />
+        </div>
+        <!-- items + obstacles + boo injected by JS -->
+      </div>
+    </div>
+
+    <p class="hint">
+      Collect all treasures, then catch your turtle boo before they leave… ♡♡
+    </p>
+  </section>
+
+  <!-- MODAL POPUP -->
+  <div id="modal" class="modal" aria-hidden="true">
+    <div class="modalCard">
+      <h2 id="modalTitle">Title</h2>
+      <p id="modalBody"></p>
+      <div id="modalActions" class="actions"></div>
+    </div>
+  </div>
+
+  <!-- STORY POPUP -->
+  <div id="storyModal" class="modal" aria-hidden="true">
+    <div class="modalCard storybook">
+      <h2 id="storyTitle">📖 Little Tutu’s Love Quest</h2>
+      <p id="storyText">
+      <!-- paste your story paragraph here -->
+      Once upon a soft green trail…
+      In a quiet meadow where the air smells like fresh laundry and springtime, Little Tutu sets out on the trail.
+
+      She gathers small treasures along the way — strawberries, cherries, soft leaves — little comforts tucked safely into her shell.
+
+      At the end of the path, someone she loves is waiting.
+      But the woods aren’t empty, the birds are restless, and the sun is already starting to sink.
+
+      Help Little Tutu collect the treasures, avoid the obstacles, and reach her love before it’s too late.
+      </p>
+      <div class="actions">
+        <button id="closeStoryBtn" class="btn">Let’s Go! ♡♡</button>
+      </div>
+    </div>
+  </div>
+ 
+
+  <script src="script.js"></script>
+</body>
+</html>
